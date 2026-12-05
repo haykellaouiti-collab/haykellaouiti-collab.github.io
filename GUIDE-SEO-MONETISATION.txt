@@ -1,0 +1,81 @@
+EPARGNE & INVESTISSEMENT PRO — VERSION INTERNATIONALISATION / SEO
+=================================================================
+
+ADRESSE CANONIQUE RETENUE
+https://haykellaouiti-collab.github.io/
+Le site est trilingue : français (/), anglais (/en/) et arabe (/ar/).
+
+DEPLOIEMENT GITHUB PAGES
+1. Gardez une copie de sauvegarde de votre dépôt actuel.
+2. Décompressez cette archive.
+3. Envoyez le CONTENU du dossier haykellaouiti-collab.github.io-main/ à la racine
+   du dépôt GitHub Pages (pas le dossier parent lui-même).
+4. Ne supprimez pas le dépôt et ne modifiez pas les autres déploiements.
+5. Vérifiez après publication : /, /en/, /ar/, /robots.txt, /sitemap.xml, /ads.txt
+   et le fichier IndexNow indiqué ci-dessous.
+
+CORRECTIONS TECHNIQUES INCLUSES
+- Canonical et Open Graph alignés sur le domaine GitHub Pages dans les pages HTML.
+- Sitemap XML et hreflang FR/EN/AR conservés et date lastmod actualisée.
+- robots.txt simplifié et sitemap déclaré.
+- Fichier de vérification IndexNow ajouté à la racine.
+- Script publicitaire AdSense retiré du HTML et désactivé dans app.js : la bannière
+  maison ne constitue PAS une CMP certifiée Google. Aucun script publicitaire tiers
+  n'est injecté tant qu'une CMP adaptée et les identifiants de chaque régie ne sont
+  pas configurés. C'est volontaire pour éviter un chargement non conforme.
+- PWA et service worker conservés.
+
+INDEXNOW
+Clé : 6b0058715d1d494f90069ee786d55edc
+Fichier de vérification : https://haykellaouiti-collab.github.io/6b0058715d1d494f90069ee786d55edc.txt
+Soumettez ensuite les URL modifiées via IndexNow (Bing, Yandex, Seznam, Naver
+participent au protocole selon leur prise en charge actuelle). IndexNow ne soumet PAS
+à Google : utilisez Google Search Console et son sitemap. Ne publiez pas de clé
+différente sans remplacer le fichier de vérification correspondant.
+
+WEBMASTER TOOLS — À FAIRE DANS VOS COMPTES
+Google Search Console : ajouter la propriété exacte https://haykellaouiti-collab.github.io/
+  puis vérifier la propriété (DNS si domaine personnalisé, ou méthode HTML/meta).
+  Soumettre https://haykellaouiti-collab.github.io/sitemap.xml.
+Bing Webmaster Tools : importer depuis Google Search Console ou vérifier la propriété,
+  puis ajouter le sitemap et vérifier l'onglet IndexNow.
+Yandex Webmaster : ajouter et vérifier la même URL, puis ajouter le sitemap XML.
+Naver Search Advisor : ajouter le site, valider par fichier HTML/meta, vérifier robots.txt
+  et demander l'exploration des pages principales.
+Seznam Webmaster : ajouter/vérifier le site, soumettre le sitemap et utiliser IndexNow.
+Les codes de validation propres à chaque compte ne sont pas générés dans cette archive.
+Ne partagez jamais vos mots de passe ou clés privées.
+
+MONETISATION — À CONFIGURER AVANT D'ACTIVER DES ANNONCES
+AdSense : l'identifiant éditeur existant est présent dans ads.txt. Confirmez dans
+  AdSense que le domaine exact est ajouté et que le compte est approuvé. Pour le trafic
+  EEE/Royaume-Uni/Suisse, utilisez une CMP certifiée Google intégrée à TCF; cette archive
+  ne prétend pas fournir cette CMP. Ne réactivez pas le chargement AdSense avant cela.
+Adsterra : créez les zones dans votre compte, récupérez les tags exacts et les lignes
+  ads.txt/sellers.json demandées par Adsterra. Ne copiez pas de tags d'un autre site.
+Monetag : ajoutez et vérifiez le site dans le compte; leur méthode peut demander un
+  fichier sw.js de vérification ou une balise meta. ATTENTION : Monetag peut demander
+  un fichier sw.js à la racine, alors que l'application utilise déjà son propre sw.js.
+  Ne remplacez pas celui de l'application par celui de Monetag sans fusionner les deux
+  fonctions et tester le mode hors ligne. Ajoutez uniquement les lignes ads.txt fournies
+  dans votre tableau de bord si la régie le demande.
+Ne faites pas fonctionner simultanément plusieurs formats intrusifs (popunder,
+interstitiels, push) sans vérifier les règles des régies et l'expérience utilisateur.
+Ne jamais acheter de trafic, cliquer sur ses annonces, inciter aux clics ou utiliser
+robots/échanges de visites.
+
+POINTS À CONTRÔLER AVANT DEMANDE D'APPROBATION
+- Remplacer/valider les coordonnées de contact et les informations du responsable
+  de traitement; les textes juridiques doivent correspondre à vos pratiques réelles.
+- Vérifier tous les taux et dates de assets/rates.json auprès des banques centrales;
+  certaines valeurs sont indicatives ou marquées à reconfirmer. Ne pas les présenter
+  comme des données officielles actuelles sans vérification.
+- Faire relire les textes arabes par un locuteur natif.
+- Ajouter du contenu pédagogique original, sourcé, maintenu à jour, au-delà des seuls
+  calculateurs. La présence d'un outil ne garantit ni indexation ni revenus.
+- Tester mobile, clavier, liens, pages 404, vitesse, accessibilité et calculs.
+
+IMPORTANT
+Aucun fichier ne peut garantir l'acceptation par AdSense, Adsterra ou Monetag, ni
+l'indexation ou un classement Google/Bing/Yandex/Naver/Seznam. Les moteurs décident
+indépendamment après exploration et évaluation de la qualité du site.
