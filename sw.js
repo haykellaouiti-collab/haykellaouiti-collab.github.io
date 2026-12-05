@@ -1,6 +1,6 @@
 /* Offline support for the calculators. Bump VERSION to force a refresh. */
-var VERSION = 'ep-v2';
-var CORE = ['./', 'assets/style.css', 'assets/calc.js', 'assets/app.js', 'assets/rates.json', 'en/', 'ar/'];
+var VERSION = 'ep-v3-langfix';
+var CORE = ['./', 'assets/style.css', 'assets/calc.js', 'assets/app.js', 'assets/rates.json', 'en/index.html', 'ar/index.html'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== VERSION; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));
