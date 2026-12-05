@@ -209,17 +209,15 @@
     fetch(ROOT + 'assets/rates.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) renderRates(d); }).catch(function () { /* keep fallback */ });
   }
 
-  /* ---------- consent (AdSense is loaded only after explicit consent) ---------- */
-  var CK = 'ep_consent', ADS = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266873353292561';
-  function loadAds() {
-    if (window.__epAds) return; window.__epAds = true;
-    var s = document.createElement('script'); s.async = true; s.src = ADS; s.crossOrigin = 'anonymous'; document.head.appendChild(s);
-  }
+  /* ---------- consent preferences (ad scripts intentionally disabled) ---------- */
+  // Do not load advertising scripts through this custom banner. For EEA/UK/Switzerland,
+  // integrate a Google-certified CMP and configure each other vendor's consent requirements.
+  var CK = 'ep_consent';
   function closeBanner() { var b = $('cmp'); if (b) b.parentNode.removeChild(b); }
-  function choose(v) { store.set(CK, v); closeBanner(); if (v === 'granted') loadAds(); else if (window.__epAds) location.reload(); }
+  function choose(v) { store.set(CK, v); closeBanner(); }
   function openBanner() {
     closeBanner();
-    var b = document.createElement('div'); b.id = 'cmp'; b.className = 'cmp no-print'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', L.cmpTitle);
+    var b = document.createElement('div'); b.id = 'cmp'; b.className = 'cmp no-print'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', L.cmpTitle);
     b.innerHTML = '<p><strong>' + L.cmpTitle + '</strong> ' + L.cmpText + ' <a href="' + L.cmpLink + '">' + L.cmpMore + '</a></p>' +
       '<div class="cmp-btns"><button type="button" class="btn" id="cmpNo">' + L.cmpNo + '</button><button type="button" class="btn primary" id="cmpYes">' + L.cmpYes + '</button></div>';
     document.body.appendChild(b);
@@ -228,8 +226,7 @@
   }
   window.epConsent = { open: openBanner };
   document.querySelectorAll('[data-consent]').forEach(function (b) { b.addEventListener('click', openBanner); });
-  var c = store.get(CK);
-  if (c === 'granted') loadAds(); else if (!c) openBanner();
+  if (!store.get(CK)) openBanner();
 
   /* ---------- contact (mailto, nothing stored server side) ---------- */
   var mf = $('mailForm');
