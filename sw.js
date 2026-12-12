@@ -1,3 +1,4 @@
+self.addEventListener('fetch', function () { /* passthrough: required for PWA install, no caching */ });
 self.options = {
     "domain": "5gvci.com",
     "zoneId": 12438958
