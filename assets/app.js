@@ -241,5 +241,46 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register(ROOT + 'sw.js').catch(function () { /* optional */ }); });
   }
 
+  /* ---------- install-app button (PWA) ---------- */
+  (function () {
+    var isApp = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: minimal-ui)').matches)) || navigator.standalone === true;
+    if (isApp) return;
+    try { if (localStorage.getItem('ep_inst_x') === '1') return; } catch (e) { /* ignore */ }
+    var lang = (document.documentElement.lang || 'fr').slice(0, 2);
+    var T = {
+      fr: { b: 'Installer l\u2019application', ios: 'Touchez \u00AB Partager \u00BB puis \u00AB Sur l\u2019\u00E9cran d\u2019accueil \u00BB.', x: 'Fermer' },
+      en: { b: 'Install the app', ios: 'Tap \u201CShare\u201D then \u201CAdd to Home Screen\u201D.', x: 'Close' },
+      ar: { b: '\u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642', ios: '\u0627\u0636\u063A\u0637 \u00AB\u0645\u0634\u0627\u0631\u0643\u0629\u00BB \u062B\u0645 \u00AB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u00BB.', x: '\u0625\u063A\u0644\u0627\u0642' }
+    }[lang] || null;
+    if (!T) T = { b: 'Installer l\u2019application', ios: 'Touchez \u00AB Partager \u00BB puis \u00AB Sur l\u2019\u00E9cran d\u2019accueil \u00BB.', x: 'Fermer' };
+    var deferred = null, box = null;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    function hide() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+    function show() {
+      if (box || !document.body) return;
+      var side = lang === 'ar' ? 'left' : 'right';
+      box = document.createElement('div');
+      box.className = 'no-print';
+      box.style.cssText = 'position:fixed;bottom:16px;' + side + ':16px;z-index:40;display:flex;align-items:center;gap:6px;background:#2563eb;color:#fff;border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 2px 10px rgba(0,0,0,.3);font:600 14px/1.2 system-ui,sans-serif;max-width:calc(100vw - 32px)';
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = '\u2B07 ' + T.b;
+      b.style.cssText = 'border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;padding:8px 4px';
+      var x = document.createElement('button');
+      x.type = 'button'; x.textContent = '\u00D7'; x.setAttribute('aria-label', T.x);
+      x.style.cssText = 'border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px;line-height:1;width:28px;height:28px;border-radius:50%;cursor:pointer';
+      b.addEventListener('click', function () {
+        if (deferred) {
+          deferred.prompt();
+          if (deferred.userChoice) deferred.userChoice.then(function () { deferred = null; hide(); });
+        } else if (ios) { alert(T.ios); }
+      });
+      x.addEventListener('click', function () { try { localStorage.setItem('ep_inst_x', '1'); } catch (e) { /* ignore */ } hide(); });
+      box.appendChild(b); box.appendChild(x); document.body.appendChild(box);
+    }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
+    window.addEventListener('appinstalled', hide);
+    if (ios) window.addEventListener('load', show);
+  })();
+
   if ($('l_amount')) runAll();
 })();
