@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.haykellaouiti_collabgithubio.twa",
+        "sha256_cert_fingerprints": ["0D:43:0E:0F:E9:D5:37:B8:EE:2F:25:5F:5A:6B:2F:1F:A7:F2:A9:3B:1B:7C:9B:19:D4:93:93:8D:D3:13:FF:F6"]
+      }
+    }]
